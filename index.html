@@ -403,7 +403,7 @@
             
             <p>Measuring true voice-to-voice latency is challenging to do programmatically. Some of the latency happens deep inside the operating system. So most observability tools just measure time-to-first-(audio)-byte. This is a reasonable proxy for total voice-to-voice latency, but again please note that things you don't measure — like phrase endpointing variation and network round-trip time — can become problematic if you have no way to track them.</p>
             
-            <p><strong>If you are building conversational AI applications, 1,500 ms voice-to-voice latency is an important target to aim for.</strong> Here's a breakdown of a voice-to-voice round trip from a user's microphone, to the cloud, and back. These numbers are fairly typical, and the total is about 1,200 ms. So 1,500 ms is challenging — if your telephony provider adds a few hundred milliseconds, you're over budget — but is possible to achieve with today's best AI models and an efficient framework like Pipecat.</p>
+            <p><strong>If you are building conversational AI applications, 1,500 ms voice-to-voice latency is an important target to aim for.</strong> Here's a breakdown of a voice-to-voice round trip from a user's microphone, to the cloud, and back. These numbers are fairly typical, and the total is about 1,300 ms. So 1,500 ms is challenging — if your telephony provider adds a few hundred milliseconds, you're over budget — but is possible to achieve with today's best AI models and an efficient framework like Pipecat.</p>
 
             <table class="data-table latency-breakdown">
               <thead>
@@ -756,7 +756,7 @@
 
           <p>This year, we've seen new performance jumps in open models. Nemotron 3 Ultra is the first open model that scores 100% on this benchmark. It's also the first model — open or proprietary — that both saturates the benchmark and delivers a TTFT below 700ms.</p>
 
-          <p>There are now two Pareto frontiers on the benchmark chart. Nemotron 3 Ultra (self-hosted), Kimi 2.6 (hosted on <a href="https://www.cerebras.ai/" target="_blank">Cerebras</a>) and Gemma 4 31b (hosted on <a href="https://getlilac.com/" target="_blank">Lilac</a>) define an open model Pareto frontier. GPT-4.1, Claude Haiku 4.5, and Claude Sonnet 5.6 form a separate proprietary model/first-party API frontier.</p>
+          <p>There are now two Pareto frontiers on the benchmark chart. Nemotron 3 Ultra (self-hosted), Kimi 2.6 (hosted on <a href="https://www.cerebras.ai/" target="_blank">Cerebras</a>) and Gemma 4 31b (hosted on <a href="https://getlilac.com/" target="_blank">Lilac</a>) define an open model Pareto frontier. GPT-4.1, Claude Haiku 4.5, and Claude Sonnet 4.6 form a separate proprietary model/first-party API frontier.</p>
 
           <p>Open models outperform the closed models for latency-sensitive use cases.</p>
 
@@ -901,7 +901,7 @@ Your output will be directly converted to speech, so your response should be nat
               <li>Inworld – Roots in AI technology innovations for video games.</li>
             </ul>
 
-            <p>All four companies have strong models, experienced engineering teams, and stable and performant APIs. The Cartesia, Deepgram, and Gradium models can be deployed on your own infrastructure.</p>
+            <p>All five companies have strong models, experienced engineering teams, and stable and performant APIs. The Cartesia, Deepgram, and Gradium models can be deployed on your own infrastructure.</p>
 
             <table class="data-table voice-model-breakdown">
               <thead>
@@ -945,7 +945,7 @@ Your output will be directly converted to speech, so your response should be nat
                 </tr>
               </tbody>
             </table>
-            <p class="table-caption">Approximate cost per minute (at scale) and time-to-first-audio metrics – June 2025. Note that cost depends on committed volume and features used.</p>
+            <p class="table-caption">Approximate cost per minute (at scale) and time-to-first-audio metrics – June 2026. Note that cost depends on committed volume and features used.</p>
 
             <p>As with speech-to-text, there is wide variance in quality and support for non-English voice models. If you are building voice AI for non-English use cases, you will likely need to do more extensive testing — test more services and more voices to find a solution that you are happy with.</p>
             
@@ -962,7 +962,7 @@ Your output will be directly converted to speech, so your response should be nat
 
 
 
-            <p>For conversational voice use cases, being able to track what text the user heard is important for maintaining accurate conversation context. This requires that a model generate word-level timestamp metadata in addition to the audio, and that the timestamp data be reconstructible backwards to the original input text. This is a relatively new capability for voice models. All of the models in the table above except ElevenLabs Flash support word-level timestamps.</p>
+            <p>For conversational voice use cases, being able to track what text the user heard is important for maintaining accurate conversation context. This requires that a model generate word-level timestamp metadata in addition to the audio, and that the timestamp data be reconstructible backwards to the original input text. This is a relatively new capability for voice models. All of the models in the table above except Deepgram Aura-2 support word-level timestamps.</p>
 
             <pre><code>
 {
@@ -1662,7 +1662,7 @@ User: "I'd go to Japan because I love"
             
             <p>So you need a way to figure out what text the user actually <em>heard!</em></p>
             
-            <p>The best speech-to-text services can report word-level timestamp data. Use these word-level timestamps to buffer and assemble assistant message text that matches the audio heard by the user. See the discussion of word-level timestamps in the <a href="#text-to-speech">Text-to-speech</a> section, above. Pipecat handles this automatically.</p>
+            <p>The best text-to-speech services can report word-level timestamp data. Use these word-level timestamps to buffer and assemble assistant message text that matches the audio heard by the user. See the discussion of word-level timestamps in the <a href="#text-to-speech">Text-to-speech</a> section, above. Pipecat handles this automatically.</p>
 
         </div>
         
@@ -1824,7 +1824,7 @@ Turn 3:
           <div class="chunk-notes">
             <div class="chapter-image-positioned" data-align-with="function-calling-eval">
               <img src="images/4ad.svg" alt="TTFT for inference that includes a function call" class="latency-image" width="100%">
-              <p class="image-caption">TTFT for inference that includes a function call. LLM TTFT is 450ms and throughput is 100 tokens per second. If the function call request chunk is 100 tokens, it takes 1s to output the function call request. Then we execute the function and run inference again. This time, we can stream the output, so after 450ms we have the first tokens we can use. TTFT for the full inference is 1,450ms (not including the time it takes to execute the function itself ).</p>
+              <p class="image-caption">TTFT for inference that includes a function call. LLM TTFT is 450ms and throughput is 100 tokens per second. If the function call request chunk is 100 tokens, it takes 1s to output the function call request. Then we execute the function and run inference again. This time, we can stream the output, so after 450ms we have the first tokens we can use. TTFT for the full inference is 1,900ms (not including the time it takes to execute the function itself ).</p>
             </div>
           </div>
         </div>
@@ -2808,7 +2808,7 @@ llm.register_function("query_order_system", query_order_system)
             <p class="image-caption">A spreadsheet to calculate per-minute costs for voice AI agents</p>
           </div>
 
-          <p>The numbers in the screenshot are for a self-hosted agent that uses Deepgram, GPT-4o, and Cartesia. For a ten-minute session, the per-minute cost is about two and a half cents. Transcription and the LLM inference are each about a quarter of the cost. Voice generation is about half of the cost. Hosting is less than one percent of the cost.</p>
+          <p>The numbers in the screenshot are for a self-hosted agent that uses Deepgram, GPT-4.1, and Cartesia. For a ten-minute session, the per-minute cost is about two and a half cents. Transcription and the LLM inference are each about a quarter of the cost. Voice generation is about half of the cost. Hosting is less than one percent of the cost.</p>
 
           <p>Of course, this is not a realistic picture of what self-hosting actually costs. If you are building and maintaining all of your own hosting infrastructure, you'll need to set up, scale, and maintain a number of systems and capabilities in addition to the agents themselves.</p>
 
